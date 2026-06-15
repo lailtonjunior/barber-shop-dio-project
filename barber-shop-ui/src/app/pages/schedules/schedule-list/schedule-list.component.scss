@@ -1,0 +1,21 @@
+.filter-card {
+  margin-bottom: 16px;
+}
+
+.filter-card mat-card-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 6px;
+}
+
+.content-card:not(.filter-card) mat-card-content {
+  padding: 0;
+}
+
+@media (max-width: 760px) {
+  .filter-card mat-card-content {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,61 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Novo agendamento</h1>
+      <p class="page-subtitle">Selecione cliente, serviço, data e horário.</p>
+    </div>
+  </div>
+
+  <mat-card class="content-card">
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Cliente</mat-label>
+            <mat-select formControlName="clientId">
+              <mat-option *ngFor="let client of clients" [value]="client.id">{{ client.name }}</mat-option>
+            </mat-select>
+            <mat-error *ngIf="form.controls.clientId.invalid">Cliente é obrigatório.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Serviço</mat-label>
+            <mat-select formControlName="serviceId">
+              <mat-option *ngFor="let service of services" [value]="service.id">
+                {{ service.name }} - {{ service.price | currency: 'BRL' }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="form.controls.serviceId.invalid">Serviço é obrigatório.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Data</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="date" />
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="form.controls.date.invalid">Data é obrigatória.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Hora</mat-label>
+            <input matInput type="time" formControlName="time" />
+            <mat-error *ngIf="form.controls.time.invalid">Hora é obrigatória.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Observações</mat-label>
+            <textarea matInput rows="3" formControlName="notes"></textarea>
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <a mat-button routerLink="/schedules">Cancelar</a>
+          <button mat-flat-button color="primary" type="submit">
+            <mat-icon>save</mat-icon>
+            Salvar
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</section>

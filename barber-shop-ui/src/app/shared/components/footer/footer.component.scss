@@ -1,0 +1,16 @@
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 24px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  footer {
+    flex-direction: column;
+  }
+}

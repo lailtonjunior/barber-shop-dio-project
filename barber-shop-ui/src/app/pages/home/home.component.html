@@ -1,0 +1,61 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Início</h1>
+      <p class="page-subtitle">Resumo operacional da barbearia.</p>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <mat-icon>groups</mat-icon>
+        <div>
+          <strong>{{ clients.length }}</strong>
+          <span>Clientes</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <mat-icon>content_cut</mat-icon>
+        <div>
+          <strong>{{ services.length }}</strong>
+          <span>Serviços</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <mat-icon>event</mat-icon>
+        <div>
+          <strong>{{ schedules.length }}</strong>
+          <span>Agendamentos</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card class="content-card upcoming-card">
+    <mat-card-header>
+      <mat-card-title>Próximos agendamentos</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngIf="!upcomingSchedules.length" class="empty-state">
+        Nenhum agendamento futuro encontrado.
+      </div>
+
+      <div *ngFor="let schedule of upcomingSchedules" class="schedule-item">
+        <div>
+          <strong>{{ schedule.client?.name || 'Cliente #' + schedule.clientId }}</strong>
+          <span>{{ schedule.service?.name || 'Serviço #' + schedule.serviceId }}</span>
+        </div>
+        <div class="schedule-date">
+          {{ schedule.date | date: 'dd/MM/yyyy' }} às {{ schedule.time }}
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</section>
